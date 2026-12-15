@@ -13,7 +13,7 @@ OpenMailTest is an open-source email studio for students, professionals, markete
 ## Get started
 
 - **Windows users:** Visit the [v0.5.0 release](https://github.com/Harshshah931/OpenMailTest/releases/tag/v0.5.0), download `OpenMailTest-0.5.0-win-x64.exe` from Assets, and run the installation wizard. No Node.js required to run the installed app. The installer is not Authenticode signed; Windows may warn about the unsigned publisher. Do not disable security protections.
-- **Developers:** Install Node.js **24.15.0 or later in the 24.x series** and Git. Then:
+- **Developers:** Install Node.js **24.15.0 or later in the 24.x series** and Git. For a first checkout in PowerShell, follow the [Windows contributor checks](docs/START-HERE.md#windows-contributor-checks). To run the desktop app from source, use the full setup below.
 
 ```sh
 git clone https://github.com/Harshshah931/OpenMailTest.git

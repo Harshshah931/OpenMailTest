@@ -2,6 +2,32 @@
 
 This is OpenMailTest **0.5.0 source**, not a prebuilt installer. Windows x64, Node.js 24.15.0 or later in the 24.x series and internet for development dependency downloads are required. The installed core works offline. Do not use an Administrator terminal or disable Windows security.
 
+## Windows contributor checks
+
+For a first contribution, [fork the repository](https://github.com/Harshshah931/OpenMailTest/fork) and clone your fork with Git. Open a regular PowerShell terminal in the folder containing `package.json` and `package-lock.json`. Check the tools first.
+
+```powershell
+git --version
+node --version
+npm.cmd --version
+```
+
+The Node version must be at least `v24.15.0` and below `v25.0.0`. After installing or switching Node, reopen PowerShell and check again. Using `npm.cmd` selects the Windows command launcher without changing PowerShell's execution policy.
+
+Run each command separately and stop at the first failure.
+
+```powershell
+npm.cmd ci --ignore-scripts
+npm.cmd run check
+npm.cmd test
+```
+
+The first command installs the locked dependencies without running install scripts. The syntax check should print `JavaScript syntax checks passed.` The core test summary should show zero failures. These checks use synthetic data and need no mailbox, paid service or release signing key.
+
+For desktop development, run `npm.cmd ci` without `--ignore-scripts` to complete the Electron setup before `npm.cmd start`. The packaging and upgrade steps below are separate from the contributor checks.
+
+If setup fails, [file a bug report](https://github.com/Harshshah931/OpenMailTest/issues/new?template=bug.yml). Include the app and Windows versions, the three tool versions above, the first failing command, what you expected and the relevant error text. Remove local usernames, paths and secrets. Use invented examples instead of real messages or workspace exports.
+
 ## Upgrade a maintainer's existing 0.4.0 installation
 
 1. In the installed app, export a fresh workspace backup and keep it outside both source directories. Do not uninstall the app or delete its data, old source or release-signing key.
