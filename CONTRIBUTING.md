@@ -3,7 +3,7 @@
 Students, developers and email specialists are welcome. Use issues for proposals, discuss the rule basis, and keep PRs small and testable.
 
 1. Fork the public repository; clone your fork and make a feature branch from `main`.
-2. Install Node.js 24.15.0 or later within 24.x, run `npm ci`, and run `npm run check` / `npm test`.
+2. Install Node.js 24.15.0 or later within 24.x. In PowerShell, follow the [Windows contributor checks](docs/START-HERE.md#windows-contributor-checks) for syntax checks, core tests and setup troubleshooting. For the full desktop setup, run `npm ci`, `npm run check` and `npm test`.
 3. Change only the relevant modules. Add a synthetic fixture and a regression test. For compatibility rules, include the client edition, source, observation date, uncertainty and a reproducible example. Do not mark a browser approximation as native evidence.
 4. Run the Chromium integration suite; run `npm run test:native` and the Windows packaging gates when editing native code. Include exact test output and any unverified paths in the PR.
 5. Submit a PR describing the change, privacy implications, compatibility impact and migration requirements. Maintainers review and merge; releases are separately approved and signed.
