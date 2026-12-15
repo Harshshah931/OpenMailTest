@@ -2,16 +2,17 @@
 <h1 align="center">OpenMailTest</h1>
 <p align="center"><strong>Write, design and test emails. Keep your work on your device.</strong></p>
 <p align="center">Free · MIT licensed · Local-first · Windows desktop</p>
+<p align="center"><a href="https://github.com/Harshshah931/OpenMailTest/releases/tag/v0.5.0"><strong>Download for Windows x64 (v0.5.0)</strong></a> · <a href="CONTRIBUTING.md">Contribute</a> · <a href="https://github.com/Harshshah931/OpenMailTest/issues">Browse issues</a></p>
 
 OpenMailTest is an open-source email studio for students, professionals, marketers and developers. Write a normal email, build a branded design without code, or inspect existing HTML — all in one workspace, without a mailbox login or paid API.
 
 ![Visual email studio with synthetic sample](docs/canvas.png)
 
-> **Early release candidate (0.5.0).** Core tests, browser integration and the maintainer's Windows build and desktop acceptance passed. Public distribution and a live signed update are not yet verified. See [release gates](docs/RELEASE-READINESS.md).
+> **Early public release (v0.5.0).** Core tests, browser integration, native Windows smoke tests, maintainer acceptance, and isolated uninstall/reinstall data-retention tests passed. The public installer and signed metadata were verified against the local release assets before publication. Live release-to-release updating, full license compliance review and independent security/accessibility assessment remain open.
 
 ## Get started
 
-- **Windows users:** Check [GitHub Releases](https://github.com/Harshshah931/OpenMailTest/releases) for an approved x64 installer once published. No Node.js required to run the installed app. Windows may warn about the unsigned publisher; do not disable security protections.
+- **Windows users:** Visit the [v0.5.0 release](https://github.com/Harshshah931/OpenMailTest/releases/tag/v0.5.0), download `OpenMailTest-0.5.0-win-x64.exe` from Assets, and run the installation wizard. No Node.js required to run the installed app. The installer is not Authenticode signed; Windows may warn about the unsigned publisher. Do not disable security protections.
 - **Developers:** Install Node.js **24.15.0 or later in the 24.x series** and Git. Then:
 
 ```sh
