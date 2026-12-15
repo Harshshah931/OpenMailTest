@@ -1,0 +1,14 @@
+name: Feature or compatibility rule
+description: Propose a feature or new rule.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Client edition, evidence, and limitations
+      description: Use synthetic examples and cite sources; no private email data.

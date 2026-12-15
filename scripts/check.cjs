@@ -1,0 +1,2 @@
+'use strict';
+const {readdirSync}=require('node:fs'),{join}=require('node:path'),{spawnSync}=require('node:child_process');for(const dir of ['src','ui','scripts','tests'])for(const f of readdirSync(dir)){if(!/\.(cjs|js|mjs)$/.test(f))continue;const r=spawnSync(process.execPath,['--check',join(dir,f)],{stdio:'inherit'});if(r.status!==0)process.exit(r.status||1)}console.log('JavaScript syntax checks passed.');

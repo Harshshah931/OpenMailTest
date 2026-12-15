@@ -1,0 +1,6 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),{check}=require('../src/updater.cjs'),{testLocal}=require('../src/ollama.cjs');
+test('missing release returns unavailable, not up to date',async()=>{const r=await check({repository:'owner/repo',publicKey:'unused'},'0.1.2',{fetcher:async()=>new Response('',{status:404})});assert.equal(r.status,'unavailable');assert.match(r.message,/No complete public signed release/)});
+test('other update errors still fail closed',async()=>{await assert.rejects(check({repository:'owner/repo',publicKey:'unused'},'0.1.2',{fetcher:async()=>new Response('',{status:500})}),/500/)});
+test('local model detection contacts only loopback and rejects cloud names',async()=>{const fetcher=async(url,opts)=>{assert.equal(url,'http://127.0.0.1:11434/api/tags');assert.equal(opts.redirect,'error');return Response.json({models:[{name:'demo:latest'}]})};assert.equal((await testLocal('demo',{fetcher})).available,true);assert.equal((await testLocal('missing',{fetcher})).available,false);await assert.rejects(testLocal('demo:cloud',{fetcher}),/cloud/)});
+test('local service unavailable is a clear nonfatal status',async()=>{assert.equal((await testLocal('demo',{fetcher:async()=>{throw Error('offline')}})).available,false)});

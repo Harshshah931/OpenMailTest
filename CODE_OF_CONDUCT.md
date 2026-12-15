@@ -1,0 +1,3 @@
+# Community code of conduct
+
+Welcome contributors of all experience levels. Be respectful, patient and constructive; critique ideas and code rather than people. Harassment, discrimination, threats, doxxing, spam, and sharing private emails or credentials are unacceptable. Respect licenses and consent. Maintainers may remove inappropriate content, restrict participation or close unsafe contributions. Report abuse privately to a maintainer using GitHub's available reporting tools; security vulnerabilities belong in private vulnerability reporting, not public issues. Maintainers should handle reports discreetly and apply rules consistently.

@@ -1,0 +1,15 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),{createHash}=require('node:crypto');
+const {download,newer}=require('../src/updater.cjs');
+const content=Buffer.from('synthetic installer payload, not executable');
+const repo='example/OpenMailTest',m={repository:repo,version:'1.2.3',asset:'OpenMailTest-1.2.3-win-x64.exe',size:content.length,sha256:createHash('sha256').update(content).digest('hex')};
+async function temp(fn){const dir=await fs.mkdtemp(path.join(os.tmpdir(),'omt-download-'));try{await fn(dir)}finally{await fs.rm(dir,{recursive:true,force:true})}}
+const payload=()=>new Response(content);
+test('verified download writes exact bytes after allowed redirect',()=>temp(async dir=>{let calls=0;const fetcher=async url=>{calls++;assert.equal(url.protocol,'https:');return calls===1?new Response(null,{status:302,headers:{location:'https://release-assets.githubusercontent.com/example'}}):payload()};const target=await download(m,repo,dir,{fetcher});assert.deepEqual(await fs.readFile(target),content);assert.equal(calls,2)}));
+test('tampered equal-length content is rejected and removed',()=>temp(async dir=>{await assert.rejects(download(m,repo,dir,{fetcher:async()=>new Response(Buffer.alloc(content.length))}),/integrity/);assert.deepEqual(await fs.readdir(dir),[])}));
+test('truncated content is rejected and removed',()=>temp(async dir=>{await assert.rejects(download(m,repo,dir,{fetcher:async()=>new Response(content.subarray(0,4))}),/integrity/);assert.deepEqual(await fs.readdir(dir),[])}));
+test('oversize response is rejected and removed',()=>temp(async dir=>{await assert.rejects(download(m,repo,dir,{fetcher:async()=>new Response(Buffer.concat([content,content]))}),/exceeds/);assert.deepEqual(await fs.readdir(dir),[])}));
+test('untrusted redirects are rejected without contacting destination',()=>temp(async dir=>{let calls=0;await assert.rejects(download(m,repo,dir,{fetcher:async()=>{calls++;return new Response(null,{status:302,headers:{location:'https://example.invalid/a.exe'}})}}),/Untrusted/);assert.equal(calls,1);assert.deepEqual(await fs.readdir(dir),[])}));
+test('interrupted fetch leaves no partial installer',()=>temp(async dir=>{await assert.rejects(download(m,repo,dir,{fetcher:async()=>{throw Error('Network interrupted')}}),/interrupted/);assert.deepEqual(await fs.readdir(dir),[])}));
+test('exclusive creation preserves a preexisting installer',()=>temp(async dir=>{const file=path.join(dir,m.asset);await fs.writeFile(file,'keep');let contacted=false;await assert.rejects(download(m,repo,dir,{fetcher:async()=>{contacted=true;return payload()}}),/EEXIST/);assert.equal(contacted,false);assert.equal(await fs.readFile(file,'utf8'),'keep')}));
+test('noncanonical release versions and mismatched repository rejected',()=>temp(async dir=>{assert.throws(()=>newer('01.2.3','1.0.0'));await assert.rejects(download({...m,repository:'other/project'},repo,dir,{fetcher:payload}),/repository/);assert.deepEqual(await fs.readdir(dir),[])}));

@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a reproducible problem using synthetic data.
+body:
+  - type: input
+    id: version
+    attributes:
+      label: App version and OS
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Synthetic reproduction steps
+      description: Do not upload personal emails, credentials or sensitive screenshots.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

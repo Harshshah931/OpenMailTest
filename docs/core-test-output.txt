@@ -1,0 +1,351 @@
+
+> openmailtest@0.5.0 test
+> node --test tests/*.test.cjs
+
+TAP version 13
+# (node:11422) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: plain Unicode, literal markup and reversible authoring state
+ok 1 - plain Unicode, literal markup and reversible authoring state
+  ---
+  duration_ms: 15.96683
+  type: 'test'
+  ...
+# Subtest: reject malformed model, CRLF subject injection and oversized drafts
+ok 2 - reject malformed model, CRLF subject injection and oversized drafts
+  ---
+  duration_ms: 1.370149
+  type: 'test'
+  ...
+# Subtest: visual block movement preserves order and does not mutate input
+ok 3 - visual block movement preserves order and does not mutate input
+  ---
+  duration_ms: 0.444638
+  type: 'test'
+  ...
+# Subtest: unsafe links are not emitted; label and alt text are escaped
+ok 4 - unsafe links are not emitted; label and alt text are escaped
+  ---
+  duration_ms: 1.005599
+  type: 'test'
+  ...
+# Subtest: plain writing heuristics and whitespace cleanup
+ok 5 - plain writing heuristics and whitespace cleanup
+  ---
+  duration_ms: 1.297102
+  type: 'test'
+  ...
+# Subtest: generated draft and revisions round-trip in existing SQLite workspace format
+ok 6 - generated draft and revisions round-trip in existing SQLite workspace format
+  ---
+  duration_ms: 9.572799
+  type: 'test'
+  ...
+# Subtest: visual image rejects non-raster URLs and enforces overall size
+ok 7 - visual image rejects non-raster URLs and enforces overall size
+  ---
+  duration_ms: 196.193177
+  type: 'test'
+  ...
+# Subtest: Unicode subject uses safe folded MIME encoded words
+ok 8 - Unicode subject uses safe folded MIME encoded words
+  ---
+  duration_ms: 1.494433
+  type: 'test'
+  ...
+# Subtest: legacy no-code drafts remain exactly readable and explicit dark styling preserves content
+ok 9 - legacy no-code drafts remain exactly readable and explicit dark styling preserves content
+  ---
+  duration_ms: 7.12283
+  type: 'test'
+  ...
+# Subtest: legacy styling upgrade keeps old source and notes in existing workspace
+ok 10 - legacy styling upgrade keeps old source and notes in existing workspace
+  ---
+  duration_ms: 2.252106
+  type: 'test'
+  ...
+# Subtest: optional design controls are bounded, contrasted and round-trip
+ok 11 - optional design controls are bounded, contrasted and round-trip
+  ---
+  duration_ms: 1.047722
+  type: 'test'
+  ...
+# Subtest: writing review flags placeholders, repeated words and attachment reminders
+ok 12 - writing review flags placeholders, repeated words and attachment reminders
+  ---
+  duration_ms: 0.72928
+  type: 'test'
+  ...
+# (node:11423) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: create and list distinct projects
+ok 13 - create and list distinct projects
+  ---
+  duration_ms: 6.678482
+  type: 'test'
+  ...
+# Subtest: autosave survives close and restart
+ok 14 - autosave survives close and restart
+  ---
+  duration_ms: 13.628818
+  type: 'test'
+  ...
+# Subtest: revision restore keeps overwritten draft
+ok 15 - revision restore keeps overwritten draft
+  ---
+  duration_ms: 1.601162
+  type: 'test'
+  ...
+# Subtest: cross-project revision rejected
+ok 16 - cross-project revision rejected
+  ---
+  duration_ms: 1.883019
+  type: 'test'
+  ...
+# Subtest: rename, duplicate and delete
+ok 17 - rename, duplicate and delete
+  ---
+  duration_ms: 2.569796
+  type: 'test'
+  ...
+# Subtest: report tied to current source
+ok 18 - report tied to current source
+  ---
+  duration_ms: 5.424866
+  type: 'test'
+  ...
+# Subtest: role and bounds enforced
+ok 19 - role and bounds enforced
+  ---
+  duration_ms: 1.103375
+  type: 'test'
+  ...
+# Subtest: bound query does not allow SQL injection
+ok 20 - bound query does not allow SQL injection
+  ---
+  duration_ms: 0.909418
+  type: 'test'
+  ...
+# Subtest: IPC dispatch whitelist
+ok 21 - IPC dispatch whitelist
+  ---
+  duration_ms: 1.250762
+  type: 'test'
+  ...
+# Subtest: backup round-trip with notes, source, revisions, reports and settings
+ok 22 - backup round-trip with notes, source, revisions, reports and settings
+  ---
+  duration_ms: 3.880488
+  type: 'test'
+  ...
+# Subtest: invalid restore does not erase existing workspace
+ok 23 - invalid restore does not erase existing workspace
+  ---
+  duration_ms: 1.386022
+  type: 'test'
+  ...
+# Subtest: invalid backup preferences rejected
+ok 24 - invalid backup preferences rejected
+  ---
+  duration_ms: 0.772094
+  type: 'test'
+  ...
+# Subtest: capture needs attestation and PNG header
+ok 25 - capture needs attestation and PNG header
+  ---
+  duration_ms: 1.184535
+  type: 'test'
+  ...
+# Subtest: operator evidence round trip
+ok 26 - operator evidence round trip
+  ---
+  duration_ms: 2.304623
+  type: 'test'
+  ...
+# Subtest: version comparison prevents downgrade and equal version
+ok 27 - version comparison prevents downgrade and equal version
+  ---
+  duration_ms: 0.366092
+  type: 'test'
+  ...
+# Subtest: valid signed update accepted
+ok 28 - valid signed update accepted
+  ---
+  duration_ms: 2.609325
+  type: 'test'
+  ...
+# Subtest: tampered manifest rejected
+ok 29 - tampered manifest rejected
+  ---
+  duration_ms: 0.719556
+  type: 'test'
+  ...
+# Subtest: wrong key rejected
+ok 30 - wrong key rejected
+  ---
+  duration_ms: 1.015124
+  type: 'test'
+  ...
+# Subtest: signed path traversal and other repos rejected
+ok 31 - signed path traversal and other repos rejected
+  ---
+  duration_ms: 1.213738
+  type: 'test'
+  ...
+# Subtest: signed stale version ignored
+ok 32 - signed stale version ignored
+  ---
+  duration_ms: 0.632507
+  type: 'test'
+  ...
+# Subtest: signed oversize installer refused
+ok 33 - signed oversize installer refused
+  ---
+  duration_ms: 0.583434
+  type: 'test'
+  ...
+# Subtest: preview preferences persist and validate
+ok 34 - preview preferences persist and validate
+  ---
+  duration_ms: 1.761048
+  type: 'test'
+  ...
+# Subtest: SQLite safety snapshot preserves history without export limits
+ok 35 - SQLite safety snapshot preserves history without export limits
+  ---
+  duration_ms: 18.475847
+  type: 'test'
+  ...
+# Subtest: undo redo exact source, clear redo on divergent change
+ok 36 - undo redo exact source, clear redo on divergent change
+  ---
+  duration_ms: 11.633203
+  type: 'test'
+  ...
+# Subtest: typing coalesces per field, structural edits do not merge
+ok 37 - typing coalesces per field, structural edits do not merge
+  ---
+  duration_ms: 0.725534
+  type: 'test'
+  ...
+# Subtest: history has bounded memory and count, no-op leaves redo intact
+ok 38 - history has bounded memory and count, no-op leaves redo intact
+  ---
+  duration_ms: 0.481233
+  type: 'test'
+  ...
+# Subtest: templates are independent valid editable models with no remote images
+ok 39 - templates are independent valid editable models with no remote images
+  ---
+  duration_ms: 13.322789
+  type: 'test'
+  ...
+# Subtest: maintainer initializes trust identity and rerunning preserves key
+ok 40 - maintainer initializes trust identity and rerunning preserves key
+  ---
+  duration_ms: 11.35548
+  type: 'test'
+  ...
+# Subtest: key generation inside repository rejected
+ok 41 - key generation inside repository rejected
+  ---
+  duration_ms: 1.155241
+  type: 'test'
+  ...
+# Subtest: missing existing key cannot silently rotate trust
+ok 42 - missing existing key cannot silently rotate trust
+  ---
+  duration_ms: 3.921543
+  type: 'test'
+  ...
+# Subtest: missing release returns unavailable, not up to date
+ok 43 - missing release returns unavailable, not up to date
+  ---
+  duration_ms: 34.762021
+  type: 'test'
+  ...
+# Subtest: other update errors still fail closed
+ok 44 - other update errors still fail closed
+  ---
+  duration_ms: 5.815664
+  type: 'test'
+  ...
+# Subtest: local model detection contacts only loopback and rejects cloud names
+ok 45 - local model detection contacts only loopback and rejects cloud names
+  ---
+  duration_ms: 12.788143
+  type: 'test'
+  ...
+# Subtest: local service unavailable is a clear nonfatal status
+ok 46 - local service unavailable is a clear nonfatal status
+  ---
+  duration_ms: 0.314757
+  type: 'test'
+  ...
+# Subtest: verified download writes exact bytes after allowed redirect
+ok 47 - verified download writes exact bytes after allowed redirect
+  ---
+  duration_ms: 57.894255
+  type: 'test'
+  ...
+# Subtest: tampered equal-length content is rejected and removed
+ok 48 - tampered equal-length content is rejected and removed
+  ---
+  duration_ms: 5.814742
+  type: 'test'
+  ...
+# Subtest: truncated content is rejected and removed
+ok 49 - truncated content is rejected and removed
+  ---
+  duration_ms: 3.571049
+  type: 'test'
+  ...
+# Subtest: oversize response is rejected and removed
+ok 50 - oversize response is rejected and removed
+  ---
+  duration_ms: 10.842541
+  type: 'test'
+  ...
+# Subtest: untrusted redirects are rejected without contacting destination
+ok 51 - untrusted redirects are rejected without contacting destination
+  ---
+  duration_ms: 3.354489
+  type: 'test'
+  ...
+# Subtest: interrupted fetch leaves no partial installer
+ok 52 - interrupted fetch leaves no partial installer
+  ---
+  duration_ms: 1.501604
+  type: 'test'
+  ...
+# Subtest: exclusive creation preserves a preexisting installer
+ok 53 - exclusive creation preserves a preexisting installer
+  ---
+  duration_ms: 4.509299
+  type: 'test'
+  ...
+# Subtest: noncanonical release versions and mismatched repository rejected
+ok 54 - noncanonical release versions and mismatched repository rejected
+  ---
+  duration_ms: 1.148656
+  type: 'test'
+  ...
+# (node:11476) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 250 local projects with large image draft, histories and backup round-trip
+ok 55 - 250 local projects with large image draft, histories and backup round-trip
+  ---
+  duration_ms: 311.692602
+  type: 'test'
+  ...
+# In-memory synthetic workload: 301 ms; not a UI or enterprise benchmark
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 665.307476

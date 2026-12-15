@@ -1,0 +1,3 @@
+'use strict';
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('omt',{call:(method,...args)=>ipcRenderer.invoke('store',method,args),backup:()=>ipcRenderer.invoke('backup'),restore:()=>ipcRenderer.invoke('restore'),checkUpdates:()=>ipcRenderer.invoke('update:check'),installUpdate:()=>ipcRenderer.invoke('update:install'),copyText:text=>ipcRenderer.invoke('clipboard:copy',text),testLocal:model=>ipcRenderer.invoke('assistant:test',model),askLocal:(...a)=>ipcRenderer.invoke('assistant:local',...a),info:()=>ipcRenderer.invoke('info'),onClose:callback=>{ipcRenderer.on('prepare-close',()=>callback())},closeReady:ok=>ipcRenderer.invoke('close:ready',ok)});

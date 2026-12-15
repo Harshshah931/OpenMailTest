@@ -1,0 +1,64 @@
+{
+  "name": "openmailtest",
+  "productName": "OpenMailTest",
+  "version": "0.5.0",
+  "description": "Local-first email development and testing studio",
+  "license": "MIT",
+  "author": "OpenMailTest contributors",
+  "main": "src/main.cjs",
+  "private": true,
+  "engines": {
+    "node": ">=24.15.0 <25"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.cjs",
+    "check": "node scripts/check.cjs",
+    "dist:win": "electron-builder --win nsis --x64 --publish never",
+    "dev:web": "node scripts/dev-server.cjs",
+    "release:sign": "node scripts/sign-release.cjs",
+    "test:native": "node scripts/native-smoke.cjs",
+    "release:init": "node scripts/init-release.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "27.0.0-alpha.17"
+  },
+  "build": {
+    "appId": "org.openmailtest.studio",
+    "productName": "OpenMailTest",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "OpenMailTest-${version}-win-x64.exe",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": null,
+    "fileOptions": {
+      "files": [
+        "src/**/*",
+        "ui/**/*",
+        "package.json",
+        "LICENSE"
+      ]
+    }
+  },
+  "overrides": {
+    "@electron/rebuild": {
+      "node-gyp": "13.2.0"
+    }
+  }
+}

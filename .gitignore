@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.openmailtest-dev/
+*.sqlite*
+*.db*
+*.pem
+*.key
+*.pfx
+.env*
+*.log
+*.omt-backup.json
+.DS_Store
+*.tmp
+__pycache__/
+.pytest_cache/

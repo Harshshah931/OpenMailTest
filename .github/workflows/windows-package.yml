@@ -1,0 +1,31 @@
+name: Windows packaging candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.18.0'
+      - name: Require committed lockfile
+        shell: pwsh
+        run: if (-not (Test-Path package-lock.json)) { throw 'Commit and review package-lock.json before packaging.' }
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm audit
+      - run: npm run test:native
+      - run: npm run dist:win
+      - name: Smoke test the installed Windows candidate
+        shell: pwsh
+        run: ./scripts/windows-installer-smoke.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenMailTest-Windows-unsigned-review-candidate
+          path: dist/OpenMailTest-*-win-x64.exe
+          if-no-files-found: error
+          retention-days: 7
